@@ -1,0 +1,68 @@
+{
+ "id": "R003",
+ "submitted_at": "2026-12-22T06:51:46.105Z",
+ "report": {
+  "title": "承認で引当済が増えても有効在庫が減らない(有効在庫＝在庫数のまま)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "8"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P002",
+   "op": "equals",
+   "value": "15"
+  },
+  "expected": "承認により8個が引当てられ、引当済=8のとき有効在庫は 15−8=7 と表示されるべき。"
+ }
+}

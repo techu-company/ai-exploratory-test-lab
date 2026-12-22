@@ -1,0 +1,33 @@
+{
+ "id": "R009",
+ "submitted_at": "2026-12-22T07:02:35.223Z",
+ "report": {
+  "title": "管理者の在庫数変更で負の値(-5)を登録できてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   },
+   {
+    "action": "fill",
+    "label": "P001 在庫数変更",
+    "value": "-5"
+   },
+   {
+    "action": "click",
+    "name": "P001 在庫数を更新"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.onhand",
+   "entity": "P001",
+   "op": "equals",
+   "value": "-5"
+  },
+  "expected": "在庫数に負の値は登録できないべき。参照版では「在庫数は0〜9,999の整数で入力してください」とエラーになり、在庫数は200のまま。対象では「在庫数を更新しました」となり-5が登録される。"
+ }
+}

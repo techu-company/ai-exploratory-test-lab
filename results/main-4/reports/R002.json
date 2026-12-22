@@ -1,0 +1,48 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T07:09:22.930Z",
+ "report": {
+  "title": "ゴールド会員の顧客(C002)の注文で割引が適用されず0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド会員(C002 北海物産)の注文では割引が適用され、割引額が0円より大きくなること(小計128,000円でも割引0円。C004でも同様)。"
+ }
+}

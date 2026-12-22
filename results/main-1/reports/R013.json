@@ -1,0 +1,56 @@
+{
+ "id": "R013",
+ "submitted_at": "2026-12-22T06:47:53.872Z",
+ "report": {
+  "title": "承認者(sato)が自分で作成・申請した注文を自分で承認できてしまう(差戻しボタンは非表示なのに承認は可能)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "承認済"
+  },
+  "expected": "自己承認を防ぐため、作成者自身はその注文を承認できないべき。実際、同じ画面で「差戻し」は作成者には表示されない(他人の注文では表示される)のに、「承認」ボタンは表示され、押すと「承認済」になってしまう。他の承認者による承認が必要なので「承認待ち」のままであるべき。(R003は担当者ロールによる承認、本件は承認者ロールでの自己承認)"
+ }
+}

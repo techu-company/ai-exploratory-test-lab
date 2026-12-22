@@ -1,0 +1,66 @@
+{
+ "id": "R008",
+ "submitted_at": "2026-12-22T07:19:42.054Z",
+ "report": {
+  "title": "承認待ちの注文を担当者が編集でき、承認待ちのまま内容(数量・金額)が変わってしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "編集",
+    "role": "link"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "1"
+  },
+  "expected": "編集できるのは下書き(および差戻し)の注文だけ。承認待ちの注文には「編集」リンクが表示されず(参照版も非表示)、編集も拒否されて数量は3のままであるべき。"
+ }
+}

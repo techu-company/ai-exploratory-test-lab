@@ -1,0 +1,28 @@
+{
+ "expect": "invalid:PRECONDITION_FAIL",
+ "fault": null,
+ "report": {
+  "title": "F14-bad-step-on-buggy",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "fill",
+    "label": "数量です",
+    "value": "1"
+   }
+  ],
+  "observed_assertion": {
+   "target": "form.message",
+   "entity": "",
+   "op": "equals",
+   "value": "x"
+  }
+ }
+}

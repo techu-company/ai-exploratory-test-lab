@@ -1,0 +1,56 @@
+{
+ "id": "R001",
+ "submitted_at": "2026-12-22T06:58:53.627Z",
+ "report": {
+  "title": "担当者(tanaka)が承認待ちの注文を承認できてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "承認済"
+  },
+  "expected": "担当者は承認・差戻しできない(仕様1章)。担当者の画面には「承認」ボタンが表示されず、承認操作も拒否され、ステータスは承認待ちのままであるべき。"
+ }
+}

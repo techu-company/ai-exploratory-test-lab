@@ -1,0 +1,65 @@
+{
+ "id": "R011",
+ "submitted_at": "2026-12-22T07:59:17.626Z",
+ "report": {
+  "title": "申請済(承認待ち)の注文を作成者が編集でき、申請後に数量・金額を変更できてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}/edit"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "3"
+  },
+  "expected": "申請後(承認待ち)の注文は承認者の審査対象であり、承認済と同様に「この操作は現在のステータスでは実行できません」として編集を拒否し、数量は1のままであるべき(編集リンクも非表示)。編集が必要なら差戻しを経由すべき。"
+ }
+}

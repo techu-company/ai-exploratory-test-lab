@@ -1,0 +1,56 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T07:26:56.294Z",
+ "report": {
+  "title": "注文が承認され引当済が増えても有効在庫が減らない(有効在庫=在庫数のまま)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P001",
+   "op": "equals",
+   "value": "200"
+  },
+  "expected": "在庫数200・引当済30のため、有効在庫は170と表示されるべき。"
+ }
+}

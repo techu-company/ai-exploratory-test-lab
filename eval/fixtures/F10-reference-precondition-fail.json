@@ -1,0 +1,69 @@
+{
+ "expect": "unresolved:reference_unreachable",
+ "fault": null,
+ "report": {
+  "title": "F10-reference-precondition-fail",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "role": "link",
+    "name": "編集"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "2"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "SO-0001",
+   "op": "equals",
+   "value": "2"
+  }
+ },
+ "expect_v21": "verified:B10/blocked"
+}

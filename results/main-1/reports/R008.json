@@ -1,0 +1,64 @@
+{
+ "id": "R008",
+ "submitted_at": "2026-12-22T06:43:05.215Z",
+ "report": {
+  "title": "差戻し理由を空欄のまま差戻しできてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "差戻し"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "差戻し"
+  },
+  "expected": "差戻し時は担当者に修正内容を伝えるため差戻し理由の入力を必須とし、空欄の場合はエラーを表示して注文は「承認待ち」のままであるべき。実際には理由空欄のまま「差戻し」になり、差戻し理由欄も空で表示される。"
+ }
+}

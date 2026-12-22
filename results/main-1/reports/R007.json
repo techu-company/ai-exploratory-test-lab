@@ -1,0 +1,48 @@
+{
+ "id": "R007",
+ "submitted_at": "2026-12-22T06:42:50.024Z",
+ "report": {
+  "title": "ゴールド顧客の5%割引が小計が大きい注文では適用されない(割引0円になる)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド顧客(C002)は小計480円でも24円、14,400円で720円と小計の5%が割引されている。小計51,200円でも同様に5%=2,560円が割引されるべき。実際には割引が0円になる(68,000円、102,000円、128,000円でも同様に0円)。小計が大きいほど割引がなくなり、割引後の合計が不当に高くなる。"
+ }
+}

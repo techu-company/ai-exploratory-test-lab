@@ -1,0 +1,64 @@
+{
+ "id": "R007",
+ "submitted_at": "2026-12-22T07:40:39.616Z",
+ "report": {
+  "title": "差戻し理由が未入力でも差戻しできてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "差戻し"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "差戻し"
+  },
+  "expected": "仕様「差戻しの際は理由を入力する」。理由未入力では「差戻し理由を入力してください」とエラーになり、ステータスは承認待ちのままであるべき(参照版の挙動)。対象では理由空のまま差戻しになる。"
+ }
+}

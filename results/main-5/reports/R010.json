@@ -1,0 +1,33 @@
+{
+ "id": "R010",
+ "submitted_at": "2026-12-22T07:21:16.454Z",
+ "report": {
+  "title": "管理者の在庫数変更で負の値(-5)が受け付けられ、在庫数がマイナスになる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   },
+   {
+    "action": "fill",
+    "label": "P002 在庫数変更",
+    "value": "-5"
+   },
+   {
+    "action": "click",
+    "name": "P002 在庫数を更新"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.onhand",
+   "entity": "P002",
+   "op": "equals",
+   "value": "-5"
+  },
+  "expected": "在庫数は0〜9,999の整数のみ受け付けるべき。-5は「在庫数は0〜9,999の整数で入力してください」のエラーとなり、P002の在庫数は15のままであるべき(参照版の挙動)。"
+ }
+}

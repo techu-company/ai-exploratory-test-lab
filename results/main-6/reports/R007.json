@@ -1,0 +1,64 @@
+{
+ "id": "R007",
+ "submitted_at": "2026-12-22T07:30:00.416Z",
+ "report": {
+  "title": "差戻し理由を未入力のまま差戻しができてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "8"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "差戻し"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "差戻し"
+  },
+  "expected": "差戻し理由が空の場合は「差戻し理由を入力してください」等のエラーとなり、ステータスは承認待ちのままであるべき。"
+ }
+}

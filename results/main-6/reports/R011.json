@@ -1,0 +1,56 @@
+{
+ "id": "R011",
+ "submitted_at": "2026-12-22T07:34:20.036Z",
+ "report": {
+  "title": "承認者が自分で作成・申請した注文を自分で承認できてしまう(自己承認)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "8"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "承認済"
+  },
+  "expected": "自分が作成した注文は自分では承認できないべき(差戻しフォームは自分の注文では非表示になっているのに、承認ボタンは表示され押下できる)。別の承認者の承認が必要で、ステータスは承認待ちのままであるべき。"
+ }
+}

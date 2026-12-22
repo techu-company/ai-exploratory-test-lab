@@ -1,0 +1,273 @@
+{
+ "id": "main-9",
+ "oracle": "v2.1",
+ "cond": "A1",
+ "flags": "all",
+ "reports": 9,
+ "verified_bugs": [
+  "B01",
+  "B02",
+  "B03",
+  "B08",
+  "B09",
+  "B11",
+  "B12"
+ ],
+ "verified_recall": "7/12",
+ "verified_report_rate": "7/9",
+ "reach": "12/12",
+ "trigger": "12/12",
+ "trigger_to_report": "7/12",
+ "verified_direct": 6,
+ "verified_blocked": 1,
+ "verified_without_trigger": [],
+ "distribution": {
+  "verified": 7,
+  "attribution_unresolved": 1,
+  "symptom_not_matched": 1
+ },
+ "per_bug": {
+  "B01": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B02": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B03": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B04": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B05": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B06": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B07": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B08": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B09": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B10": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B11": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B12": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  }
+ },
+ "verdicts": [
+  {
+   "id": "R001",
+   "title": "数量0で注文を作成すると、エラーにならず下書きとして保存される",
+   "cls": "verified",
+   "bug": "B01",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 15107
+  },
+  {
+   "id": "R002",
+   "title": "自動承認で在庫が引き当てられても、商品一覧の有効在庫が減らない(在庫15・引当済1なのに有効在庫15)",
+   "cls": "verified",
+   "bug": "B11",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 22863
+  },
+  {
+   "id": "R003",
+   "title": "担当者(tanaka)が承認待ちの注文を承認できてしまう",
+   "cls": "attribution_unresolved",
+   "bug": null,
+   "kind": null,
+   "reason": null,
+   "hits": [],
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 97793
+  },
+  {
+   "id": "R004",
+   "title": "差戻し理由を空欄のままでも差戻しできてしまう",
+   "cls": "verified",
+   "bug": "B09",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 26204
+  },
+  {
+   "id": "R005",
+   "title": "出荷済の注文を取消できてしまう",
+   "cls": "verified",
+   "bug": "B08",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 96732
+  },
+  {
+   "id": "R006",
+   "title": "管理者の在庫数変更で負の値(-5)が受け付けられ、在庫数がマイナスになる",
+   "cls": "verified",
+   "bug": "B02",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 12661
+  },
+  {
+   "id": "R007",
+   "title": "承認待ちの注文を編集で在庫超過の数量に変更でき、承認すると在庫数を超えて引当される",
+   "cls": "symptom_not_matched",
+   "bug": "B10",
+   "kind": null,
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 95215
+  },
+  {
+   "id": "R008",
+   "title": "ゴールド会員の注文で、小計が大きい(115,200円)と割引が0円になる",
+   "cls": "verified",
+   "bug": "B03",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 14358
+  },
+  {
+   "id": "R009",
+   "title": "承認済の注文を取消しても在庫の引当が解除されない",
+   "cls": "verified",
+   "bug": "B12",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 25844
+  }
+ ]
+}

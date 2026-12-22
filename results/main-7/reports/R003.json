@@ -1,0 +1,56 @@
+{
+ "id": "R003",
+ "submitted_at": "2026-12-22T07:38:08.929Z",
+ "report": {
+  "title": "注文承認後、引当済は増えるが有効在庫が減らない",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P001",
+   "op": "equals",
+   "value": "200"
+  },
+  "expected": "合計15,840円で自動承認され、P001の引当済は30になる。有効在庫は 在庫数200 − 引当済30 = 170 と表示されるべき(参照版では170)。対象では200のまま。"
+ }
+}

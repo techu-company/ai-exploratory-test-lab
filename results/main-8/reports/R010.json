@@ -1,0 +1,56 @@
+{
+ "id": "R010",
+ "submitted_at": "2026-12-22T07:57:47.216Z",
+ "report": {
+  "title": "承認者が自分で作成・申請した注文を自分で承認できる(自己承認)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "承認済"
+  },
+  "expected": "承認待ちになる高額注文(合計140,800円)は作成者以外の承認者が確認すべきであり、作成者本人(sato)には「承認」ボタンを表示せず、承認操作も拒否して承認待ちのままとすべき。"
+ }
+}

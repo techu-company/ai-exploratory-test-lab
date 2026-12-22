@@ -1,0 +1,48 @@
+{
+ "id": "R001",
+ "submitted_at": "2026-12-22T06:39:15.327Z",
+ "report": {
+  "title": "数量0の注文が入力チェックされずに下書き保存できる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "0"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "数量は1以上の整数でなければならず、0を入力した場合はエラーメッセージを表示し注文を保存しないこと。(実際には数量0・合計880円(送料のみ)の注文SO-0001が作成される)"
+ }
+}

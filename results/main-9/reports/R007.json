@@ -1,0 +1,81 @@
+{
+ "id": "R007",
+ "submitted_at": "2026-12-22T08:06:34.162Z",
+ "report": {
+  "title": "承認待ちの注文を編集で在庫超過の数量に変更でき、承認すると在庫数を超えて引当される",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}/edit"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "10"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.reserved",
+   "entity": "P005",
+   "op": "equals",
+   "value": "10"
+  },
+  "expected": "申請済(承認待ち)の注文は編集できないか、編集時に在庫チェックが行われるべき。在庫数4のP005に10個が引当されることはあってはならない。"
+ }
+}

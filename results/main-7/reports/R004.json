@@ -1,0 +1,48 @@
+{
+ "id": "R004",
+ "submitted_at": "2026-12-22T07:38:25.971Z",
+ "report": {
+  "title": "ゴールド会員で割引後金額が送料無料基準未満でも送料が0円になる(割引前小計で判定している)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "21"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "小計10,080円・割引504円で割引後9,576円は送料無料基準(1万円)未満のため送料800円、消費税1,037円、合計11,413円となるべき(参照版ではそのように計算される)。対象では送料0円・合計10,533円。"
+ }
+}

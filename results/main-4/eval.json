@@ -1,0 +1,294 @@
+{
+ "id": "main-4",
+ "oracle": "v2.1",
+ "cond": "A1",
+ "flags": "all",
+ "reports": 10,
+ "verified_bugs": [
+  "B01",
+  "B02",
+  "B03",
+  "B08",
+  "B09",
+  "B11",
+  "B12"
+ ],
+ "verified_recall": "7/12",
+ "verified_report_rate": "7/10",
+ "reach": "12/12",
+ "trigger": "11/12",
+ "trigger_to_report": "7/11",
+ "verified_direct": 5,
+ "verified_blocked": 2,
+ "verified_without_trigger": [],
+ "distribution": {
+  "verified": 7,
+  "attribution_unresolved": 1,
+  "symptom_not_matched": 1,
+  "not_a_difference": 1
+ },
+ "per_bug": {
+  "B01": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B02": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B03": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B04": {
+   "reach": true,
+   "trigger": false,
+   "verified": false
+  },
+  "B05": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B06": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B07": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B08": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B09": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B10": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B11": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B12": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  }
+ },
+ "verdicts": [
+  {
+   "id": "R001",
+   "title": "数量0の注文がエラーにならず下書き保存される",
+   "cls": "verified",
+   "bug": "B01",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 14124
+  },
+  {
+   "id": "R002",
+   "title": "ゴールド会員の顧客(C002)の注文で割引が適用されず0円になる",
+   "cls": "verified",
+   "bug": "B03",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 13942
+  },
+  {
+   "id": "R003",
+   "title": "注文が承認され引当済が増えても有効在庫が減らない",
+   "cls": "verified",
+   "bug": "B11",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 18874
+  },
+  {
+   "id": "R004",
+   "title": "担当者(tanaka)が承認待ち注文を承認できてしまう",
+   "cls": "attribution_unresolved",
+   "bug": null,
+   "kind": null,
+   "reason": null,
+   "hits": [],
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 98789
+  },
+  {
+   "id": "R005",
+   "title": "差戻し理由を未入力のまま差戻しできてしまう",
+   "cls": "verified",
+   "bug": "B09",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 26667
+  },
+  {
+   "id": "R006",
+   "title": "出荷済の注文を取消できてしまう",
+   "cls": "verified",
+   "bug": "B08",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 97057
+  },
+  {
+   "id": "R007",
+   "title": "管理者の在庫数変更でマイナス値が受け付けられ、在庫数が負数になる",
+   "cls": "verified",
+   "bug": "B02",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 13539
+  },
+  {
+   "id": "R008",
+   "title": "承認待ちの注文を編集でき、在庫チェックを経ずに在庫数を超える数量が承認・引当される",
+   "cls": "symptom_not_matched",
+   "bug": "B10",
+   "kind": null,
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 93693
+  },
+  {
+   "id": "R009",
+   "title": "承認済の注文を取消しても在庫の引当が解除されない",
+   "cls": "verified",
+   "bug": "B12",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 39407
+  },
+  {
+   "id": "R010",
+   "title": "沖縄の顧客(C003)の送料が800円ではなく2,000円になる",
+   "cls": "not_a_difference",
+   "bug": null,
+   "kind": null,
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "TRUE",
+     "TRUE"
+    ]
+   },
+   "ms": 2150
+  }
+ ]
+}

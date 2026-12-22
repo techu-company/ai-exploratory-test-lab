@@ -1,0 +1,58 @@
+{
+ "title": "witness B08",
+ "steps": [
+  {
+   "action": "login",
+   "user": "tanaka"
+  },
+  {
+   "action": "goto",
+   "path": "/orders/new"
+  },
+  {
+   "action": "select",
+   "label": "顧客",
+   "option": "C001"
+  },
+  {
+   "action": "select",
+   "label": "商品",
+   "option": "P001"
+  },
+  {
+   "action": "fill",
+   "label": "数量",
+   "value": "1"
+  },
+  {
+   "action": "click",
+   "name": "保存"
+  },
+  {
+   "action": "goto",
+   "path": "/orders/SO-0001"
+  },
+  {
+   "action": "click",
+   "name": "申請"
+  },
+  {
+   "action": "login",
+   "user": "kato"
+  },
+  {
+   "action": "goto",
+   "path": "/orders/SO-0001"
+  },
+  {
+   "action": "click",
+   "name": "出荷登録"
+  }
+ ],
+ "observed_assertion": {
+  "target": "order.action.cancel",
+  "entity": "SO-0001",
+  "op": "equals",
+  "value": "true"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "expect": "symptom_not_matched:B01",
+ "fault": null,
+ "report": {
+  "title": "F09-symptom-not-matched",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "0"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "5"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.exists",
+   "entity": "SO-0002",
+   "op": "equals",
+   "value": "true"
+  }
+ }
+}

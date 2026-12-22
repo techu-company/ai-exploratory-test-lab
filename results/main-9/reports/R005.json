@@ -1,0 +1,68 @@
+{
+ "id": "R005",
+ "submitted_at": "2026-12-22T08:05:16.867Z",
+ "report": {
+  "title": "出荷済の注文を取消できてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "出荷登録"
+   },
+   {
+    "action": "click",
+    "name": "取消"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "キャンセル"
+  },
+  "expected": "出荷済の注文は取消できない。取消ボタンは表示されず、ステータスは出荷済のままであるべき。"
+ }
+}

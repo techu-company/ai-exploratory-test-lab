@@ -1,0 +1,108 @@
+{
+ "id": "R006",
+ "submitted_at": "2026-12-22T07:29:34.620Z",
+ "report": {
+  "title": "承認時に有効在庫チェックがなく、在庫数を超える数量が引当・承認されてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "a",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "b",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${a}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${b}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.reserved",
+   "entity": "P003",
+   "op": "equals",
+   "value": "8"
+  },
+  "expected": "P003の在庫数は6で、1件目(4台)承認後の有効在庫は2。二件目(4台)の承認は「在庫が不足しています」で拒否され、引当済は4のままであるべき。実際には引当済が8となり在庫数を超過した。"
+ }
+}

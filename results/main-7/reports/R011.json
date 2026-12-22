@@ -1,0 +1,48 @@
+{
+ "id": "R011",
+ "submitted_at": "2026-12-22T07:48:32.832Z",
+ "report": {
+  "title": "沖縄の顧客で送料無料基準を超えると送料が0円になる(地域加算1,200円が消える)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C003"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "参照版では沖縄(C003)の送料は基準額未満で2,000円、基準額以上(小計14,400円)でも基本送料800円分のみ無料となり地域加算の1,200円は残る(送料1,200円、消費税1,560円、合計17,160円)。対象では送料0円、合計15,840円になる。"
+ }
+}

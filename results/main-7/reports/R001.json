@@ -1,0 +1,48 @@
+{
+ "id": "R001",
+ "submitted_at": "2026-12-22T07:36:49.154Z",
+ "report": {
+  "title": "数量0の注文が下書きとして保存できてしまう(数量1〜999の範囲チェック漏れ)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "0"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "仕様では数量は1〜999の整数で、範囲外はエラーとし保存しない。数量0では「数量は1〜999の整数で入力してください」となり注文は作成されないべき(1000は正しくエラーになる)。"
+ }
+}

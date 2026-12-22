@@ -1,0 +1,81 @@
+{
+ "id": "R004",
+ "submitted_at": "2026-12-22T06:53:04.518Z",
+ "report": {
+  "title": "承認待ちの注文を編集でき、在庫チェックを経ずに在庫超過の数量が承認・引当される",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}/edit"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "100"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.reserved",
+   "entity": "P003",
+   "op": "equals",
+   "value": "100"
+  },
+  "expected": "申請後(承認待ち)の注文は編集できないべき(編集できるのは下書き・差戻し)。少なくとも在庫6のP003に対して数量100が在庫チェックなしに承認され、引当済が在庫数を超えることがあってはならない。"
+ }
+}

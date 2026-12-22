@@ -1,0 +1,93 @@
+{
+ "id": "R011",
+ "submitted_at": "2026-12-22T06:46:02.538Z",
+ "report": {
+  "title": "出荷登録時に在庫数を確認しないため在庫数がマイナスになる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "6"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   },
+   {
+    "action": "fill",
+    "label": "P003 在庫数変更",
+    "value": "2"
+   },
+   {
+    "action": "click",
+    "name": "P003 在庫数を更新"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "出荷登録"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.onhand",
+   "entity": "P003",
+   "op": "equals",
+   "value": "-4"
+  },
+  "expected": "在庫数(2)が出荷数量(6)に満たない場合は「在庫が不足しています」等で出荷登録を拒否し、在庫数がマイナスにならないこと。実際には出荷登録が成功し、在庫数が-4になる。(なお管理者が引当済数を下回る在庫数に更新できる点も気になる)"
+ }
+}

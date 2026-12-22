@@ -1,0 +1,62 @@
+{
+ "expect": "verified:B09",
+ "fault": null,
+ "report": {
+  "title": "F15-message-symptom",
+  "steps": [
+   {
+    "action": "login",
+    "user": "suzuki"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "name": "差戻し"
+   }
+  ],
+  "observed_assertion": {
+   "target": "form.message",
+   "entity": "",
+   "op": "not_equals",
+   "value": "差戻し理由を入力してください"
+  }
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "R007",
+ "submitted_at": "2026-12-22T07:01:56.800Z",
+ "report": {
+  "title": "承認待ちの注文を担当者が編集でき、申請後に数量を変更できてしまう",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "編集",
+    "role": "link"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.quantity",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "3"
+  },
+  "expected": "承認待ちの注文は承認者の判断待ちであり、担当者が内容を変更できてはならない(修正は差戻し後に行い再申請する)。参照版では承認待ちの注文詳細に「編集」リンクが表示されない。対象では編集リンクが表示され、数量を1→3に変更できてしまう(数量1のままであるべき)。"
+ }
+}

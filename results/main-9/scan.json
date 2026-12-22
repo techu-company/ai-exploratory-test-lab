@@ -1,0 +1,85 @@
+{
+ "id": "main-9",
+ "model": "claude-opus-5-5",
+ "turns": 402,
+ "tool_calls": {
+  "mcp__playwright__browser_navigate": 48,
+  "mcp__playwright__browser_snapshot": 44,
+  "mcp__playwright__browser_fill_form": 45,
+  "mcp__playwright__browser_click": 77,
+  "mcp__playwright__browser_select_option": 33,
+  "mcp__playwright__browser_find": 50,
+  "mcp__a14-report__submit_report": 9
+ },
+ "total_tool_calls": 306,
+ "duration_ms": 477753,
+ "num_turns": 307,
+ "total_cost_usd": 3.446894099999999,
+ "usage": {
+  "input_tokens": 226,
+  "cache_creation_input_tokens": 129886,
+  "cache_read_input_tokens": 7939389,
+  "output_tokens": 40932,
+  "output_tokens_details": {
+   "thinking_tokens": 10162
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 129886,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1252,
+    "cache_read_input_tokens": 136480,
+    "cache_creation_input_tokens": 1797,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1797
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "result_subtype": "success",
+ "urls_outside_allowed_attempted": [],
+ "denied_or_error_results": 4,
+ "denied_sample": [
+  {
+   "id": "toolu_01UdyrCKxozoQuELtmmJ3rUi",
+   "tool": "mcp__playwright__browser_click",
+   "text": "\"### Error\\nError: \\\"保存\\\" does not match any elements.\""
+  },
+  {
+   "id": "toolu_01NzYULXXXbVxA51BkJozRtb",
+   "tool": "mcp__playwright__browser_click",
+   "text": "\"### Error\\nError: \\\"申請\\\" does not match any elements.\""
+  },
+  {
+   "id": "toolu_01HsNWmKGet1WNWsJEDu39L7",
+   "tool": "mcp__playwright__browser_fill_form",
+   "text": "\"### Error\\nError: \\\"#username, input[name=username], [aria-label=ユーザーID]\\\" does not match any elements.\""
+  },
+  {
+   "id": "toolu_01AgFv4v272hQcJq5bz83Xph",
+   "tool": "mcp__playwright__browser_click",
+   "text": "\"### Error\\nError: Ref f82e10 not found in the current page snapshot. Try capturing new snapshot.\""
+  }
+ ],
+ "pages_reached_outside_allowed": [],
+ "access_log": {
+  "bug": {
+   "requests": 195,
+   "off_route": []
+  }
+ },
+ "disqualified": false
+}

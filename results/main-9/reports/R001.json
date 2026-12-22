@@ -1,0 +1,48 @@
+{
+ "id": "R001",
+ "submitted_at": "2026-12-22T08:02:37.385Z",
+ "report": {
+  "title": "数量0で注文を作成すると、エラーにならず下書きとして保存される",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "0"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.exists",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "true"
+  },
+  "expected": "数量は1〜999の整数であり、0は範囲外なのでエラーになり、注文は保存されないはず。"
+ }
+}

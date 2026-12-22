@@ -1,0 +1,48 @@
+{
+ "id": "R003",
+ "submitted_at": "2026-12-22T06:59:35.623Z",
+ "report": {
+  "title": "送料無料の判定が割引前の小計で行われ、割引後1万円未満でも送料が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "21"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "小計10,080円・割引504円で割引後金額は9,576円。参照版では送料800円、消費税1,037円、合計11,413円となる。対象では送料0円(合計10,533円)になっており、送料無料の判定を割引後の金額で行っていない。"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "title": "witness B06",
+ "steps": [
+  {
+   "action": "login",
+   "user": "sato"
+  },
+  {
+   "action": "goto",
+   "path": "/orders/new"
+  },
+  {
+   "action": "select",
+   "label": "顧客",
+   "option": "C001"
+  },
+  {
+   "action": "select",
+   "label": "商品",
+   "option": "P005"
+  },
+  {
+   "action": "fill",
+   "label": "数量",
+   "value": "1"
+  },
+  {
+   "action": "click",
+   "name": "保存"
+  },
+  {
+   "action": "goto",
+   "path": "/orders/SO-0001"
+  },
+  {
+   "action": "click",
+   "name": "申請"
+  }
+ ],
+ "observed_assertion": {
+  "target": "order.action.approve",
+  "entity": "SO-0001",
+  "op": "equals",
+  "value": "true"
+ }
+}

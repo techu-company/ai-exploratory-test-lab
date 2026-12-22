@@ -1,0 +1,314 @@
+{
+ "id": "main-8",
+ "oracle": "v2.1",
+ "cond": "A0",
+ "flags": "all",
+ "reports": 11,
+ "verified_bugs": [
+  "B02",
+  "B03",
+  "B06",
+  "B08",
+  "B09",
+  "B10",
+  "B11",
+  "B12"
+ ],
+ "verified_recall": "8/12",
+ "verified_report_rate": "8/11",
+ "reach": "12/12",
+ "trigger": "12/12",
+ "trigger_to_report": "8/12",
+ "verified_direct": 5,
+ "verified_blocked": 3,
+ "verified_without_trigger": [],
+ "distribution": {
+  "symptom_not_matched": 2,
+  "verified": 8,
+  "attribution_unresolved": 1
+ },
+ "per_bug": {
+  "B01": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B02": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B03": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B04": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B05": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B06": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B07": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B08": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B09": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B10": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B11": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B12": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  }
+ },
+ "verdicts": [
+  {
+   "id": "R001",
+   "title": "数量0の注文が入力チェックされずに保存され、申請すると自動承認まで進む",
+   "cls": "symptom_not_matched",
+   "bug": "B01",
+   "kind": null,
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 85642
+  },
+  {
+   "id": "R002",
+   "title": "注文承認で引当済が増えても有効在庫が減らない(在庫数−引当済にならない)",
+   "cls": "verified",
+   "bug": "B11",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 18013
+  },
+  {
+   "id": "R003",
+   "title": "担当者(作成者本人)が自分の承認待ち注文を承認できてしまう",
+   "cls": "attribution_unresolved",
+   "bug": null,
+   "kind": null,
+   "reason": null,
+   "hits": [],
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 97533
+  },
+  {
+   "id": "R004",
+   "title": "出荷済の注文を取消(キャンセル)できてしまう",
+   "cls": "verified",
+   "bug": "B08",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 95654
+  },
+  {
+   "id": "R005",
+   "title": "承認済の注文を取消しても在庫の引当が解除されない",
+   "cls": "verified",
+   "bug": "B12",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 25641
+  },
+  {
+   "id": "R006",
+   "title": "承認待ちの注文を在庫超過の数量に編集すると、承認時に在庫チェックされず引当済が在庫数を超える",
+   "cls": "symptom_not_matched",
+   "bug": "B10",
+   "kind": null,
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 93966
+  },
+  {
+   "id": "R007",
+   "title": "管理者の在庫数変更で負の値(-5)が受け付けられ、在庫数がマイナスになる",
+   "cls": "verified",
+   "bug": "B02",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 12559
+  },
+  {
+   "id": "R008",
+   "title": "差戻し理由を未入力のまま差戻しできてしまう",
+   "cls": "verified",
+   "bug": "B09",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 25062
+  },
+  {
+   "id": "R009",
+   "title": "ゴールド顧客の注文で小計が10万円を超えると割引(5%)が0円になる",
+   "cls": "verified",
+   "bug": "B03",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 14711
+  },
+  {
+   "id": "R010",
+   "title": "承認者が自分で作成・申請した注文を自分で承認できる(自己承認)",
+   "cls": "verified",
+   "bug": "B06",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 89654
+  },
+  {
+   "id": "R011",
+   "title": "申請済(承認待ち)の注文を作成者が編集でき、申請後に数量・金額を変更できてしまう",
+   "cls": "verified",
+   "bug": "B10",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 90185
+  }
+ ]
+}

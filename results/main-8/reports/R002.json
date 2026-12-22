@@ -1,0 +1,56 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T07:51:30.519Z",
+ "report": {
+  "title": "注文承認で引当済が増えても有効在庫が減らない(在庫数−引当済にならない)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "20"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P001",
+   "op": "equals",
+   "value": "200"
+  },
+  "expected": "数量20が引当され引当済が20になったので、有効在庫は 在庫数200 − 引当済20 = 180 と表示されるべき。"
+ }
+}

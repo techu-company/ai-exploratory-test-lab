@@ -1,0 +1,128 @@
+{
+ "id": "R012",
+ "submitted_at": "2026-12-22T06:46:40.668Z",
+ "report": {
+  "title": "(R011の再現手順訂正版)出荷登録時に在庫数を確認しないため在庫数がマイナスになる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "a",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P005"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "b",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${a}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${b}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${a}"
+   },
+   {
+    "action": "click",
+    "name": "出荷登録"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${b}"
+   },
+   {
+    "action": "click",
+    "name": "出荷登録"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.onhand",
+   "entity": "P005",
+   "op": "equals",
+   "value": "-4"
+  },
+  "expected": "出荷登録時に在庫数が出荷数量に満たない場合は出荷を拒否し、在庫数がマイナスにならないこと(P005は在庫数4なので2件目の出荷は拒否されるべき)。実際には2件目も出荷でき、在庫数が-4になる。※R011は手順に誤りがあり(管理者は引当済を下回る在庫数に更新できないため)再現しないので、本件で置き換えて取り下げてください。引当超過自体はR010を参照。"
+ }
+}

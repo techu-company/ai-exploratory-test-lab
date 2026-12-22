@@ -1,0 +1,81 @@
+{
+ "id": "R004",
+ "submitted_at": "2026-12-22T06:40:54.631Z",
+ "report": {
+  "title": "承認待ち注文を編集すると在庫チェックが行われず、在庫数を超えて承認・引当できる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "10"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}/edit"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "100"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.reserved",
+   "entity": "P002",
+   "op": "equals",
+   "value": "100"
+  },
+  "expected": "申請時は在庫不足だと「在庫が不足しています」で拒否されるが、申請後(承認待ち)に編集すると在庫チェックをすり抜けてしまう。承認待ちの注文は編集不可とするか、編集・承認時にも在庫チェックを行い、在庫数15のP002に対して引当100が発生しないこと。"
+ }
+}

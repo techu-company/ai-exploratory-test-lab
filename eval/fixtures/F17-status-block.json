@@ -1,0 +1,70 @@
+{
+ "expect": "unresolved:reference_unreachable",
+ "expect_v21": "verified:B08/blocked",
+ "fault": null,
+ "source": "pilot-A0 R005",
+ "report": {
+  "title": "F17-status-block",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   },
+   {
+    "action": "click",
+    "name": "出荷登録"
+   },
+   {
+    "action": "click",
+    "name": "取消"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "キャンセル"
+  },
+  "expected": "出荷済の注文は既に商品が出荷されているため取消できないべき(取消ボタンが表示されない/取消操作が拒否される)。現状は取消できてステータスがキャンセルになり、在庫数は出荷分減ったままで整合しない"
+ }
+}

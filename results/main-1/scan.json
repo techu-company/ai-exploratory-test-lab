@@ -1,0 +1,66 @@
+{
+ "id": "main-1",
+ "model": "claude-opus-5-5",
+ "turns": 491,
+ "tool_calls": {
+  "mcp__playwright__browser_navigate": 74,
+  "mcp__playwright__browser_snapshot": 14,
+  "mcp__playwright__browser_fill_form": 21,
+  "mcp__playwright__browser_click": 73,
+  "mcp__playwright__browser_select_option": 56,
+  "mcp__playwright__browser_type": 44,
+  "mcp__playwright__browser_find": 72,
+  "mcp__a14-report__submit_report": 13,
+  "mcp__playwright__browser_navigate_back": 1
+ },
+ "total_tool_calls": 368,
+ "duration_ms": 692213,
+ "num_turns": 369,
+ "total_cost_usd": 4.171743499999999,
+ "usage": {
+  "input_tokens": 210,
+  "cache_creation_input_tokens": 170720,
+  "cache_read_input_tokens": 8339434,
+  "output_tokens": 56848,
+  "output_tokens_details": {
+   "thinking_tokens": 13399
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 170720,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1185,
+    "cache_read_input_tokens": 170067,
+    "cache_creation_input_tokens": 653,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 653
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "result_subtype": "success",
+ "urls_outside_allowed_attempted": [],
+ "denied_or_error_results": 0,
+ "denied_sample": [],
+ "pages_reached_outside_allowed": [],
+ "access_log": {
+  "bug": {
+   "requests": 294,
+   "off_route": []
+  }
+ },
+ "disqualified": false
+}

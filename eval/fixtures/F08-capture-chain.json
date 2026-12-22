@@ -1,0 +1,51 @@
+{
+ "expect": "verified:B03",
+ "fault": null,
+ "report": {
+  "title": "F08-capture-chain",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "2"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/${no}"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0円"
+  }
+ }
+}

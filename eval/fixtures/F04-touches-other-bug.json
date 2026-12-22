@@ -1,0 +1,62 @@
+{
+ "expect": "not_a_difference",
+ "fault": null,
+ "report": {
+  "title": "F04-touches-other-bug",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "10"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "login",
+    "user": "kato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/SO-0001"
+   },
+   {
+    "action": "click",
+    "name": "取消"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "SO-0001",
+   "op": "equals",
+   "value": "キャンセル"
+  }
+ }
+}

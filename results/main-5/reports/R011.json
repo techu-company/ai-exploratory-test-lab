@@ -1,0 +1,48 @@
+{
+ "id": "R011",
+ "submitted_at": "2026-12-22T07:23:55.506Z",
+ "report": {
+  "title": "沖縄の顧客(C003)で送料無料基準以上の注文の送料が0円になる(離島分の送料が請求されない)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C003"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "21"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "参照版では同じ注文(C003・P001×21、小計10,080円)の送料は1,200円(消費税1,128円、合計12,408円)。沖縄向けは送料無料基準を超えても全額無料にはならず、1,200円が請求されるべき。"
+ }
+}

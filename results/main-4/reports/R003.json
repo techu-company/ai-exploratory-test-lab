@@ -1,0 +1,56 @@
+{
+ "id": "R003",
+ "submitted_at": "2026-12-22T07:09:43.384Z",
+ "report": {
+  "title": "注文が承認され引当済が増えても有効在庫が減らない",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P001",
+   "op": "equals",
+   "value": "200"
+  },
+  "expected": "自動承認で数量1が引き当てられ引当済=1となった以上、有効在庫は 在庫数200 − 引当済1 = 199 と表示されるべき。"
+ }
+}

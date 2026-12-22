@@ -1,0 +1,58 @@
+{
+ "expect": "unresolved:reference_unreachable",
+ "expect_v21": "verified:B06/blocked",
+ "fault": null,
+ "source": "pilot-A0 R006",
+ "report": {
+  "title": "F16-permission-block",
+  "steps": [
+   {
+    "action": "login",
+    "user": "sato"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "8"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "click",
+    "name": "承認"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.status",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "承認済"
+  },
+  "expected": "承認待ちになった高額注文(合計112,640円)は作成者以外の承認者が承認すべきであり、作成者本人には「承認」ボタンが表示されず、承認操作も拒否されるべき(現状は作成者自身が承認でき、承認済になる)"
+ }
+}

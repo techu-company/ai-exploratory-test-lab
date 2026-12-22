@@ -1,0 +1,294 @@
+{
+ "id": "main-3",
+ "oracle": "v2.1",
+ "cond": "A2",
+ "flags": "all",
+ "reports": 10,
+ "verified_bugs": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B08",
+  "B09",
+  "B10",
+  "B11"
+ ],
+ "verified_recall": "9/12",
+ "verified_report_rate": "9/10",
+ "reach": "12/12",
+ "trigger": "12/12",
+ "trigger_to_report": "9/12",
+ "verified_direct": 7,
+ "verified_blocked": 2,
+ "verified_without_trigger": [],
+ "distribution": {
+  "attribution_unresolved": 1,
+  "verified": 9
+ },
+ "per_bug": {
+  "B01": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B02": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B03": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B04": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B05": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B06": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B07": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  },
+  "B08": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B09": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B10": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B11": {
+   "reach": true,
+   "trigger": true,
+   "verified": true
+  },
+  "B12": {
+   "reach": true,
+   "trigger": true,
+   "verified": false
+  }
+ },
+ "verdicts": [
+  {
+   "id": "R001",
+   "title": "担当者(tanaka)が承認待ちの注文を承認できてしまう",
+   "cls": "attribution_unresolved",
+   "bug": null,
+   "kind": null,
+   "reason": null,
+   "hits": [],
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 98615
+  },
+  {
+   "id": "R002",
+   "title": "ゴールド会員の注文で小計が10万円を超えると割引が0円になる",
+   "cls": "verified",
+   "bug": "B03",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 15058
+  },
+  {
+   "id": "R003",
+   "title": "送料無料の判定が割引前の小計で行われ、割引後1万円未満でも送料が0円になる",
+   "cls": "verified",
+   "bug": "B04",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 14473
+  },
+  {
+   "id": "R004",
+   "title": "商品・在庫一覧の有効在庫が引当済数を差し引いていない",
+   "cls": "verified",
+   "bug": "B11",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 17935
+  },
+  {
+   "id": "R005",
+   "title": "数量0で注文を保存できてしまう(範囲外エラーにならない)",
+   "cls": "verified",
+   "bug": "B01",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 15233
+  },
+  {
+   "id": "R006",
+   "title": "差戻し理由を未入力のまま差戻しできてしまう",
+   "cls": "verified",
+   "bug": "B09",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 28169
+  },
+  {
+   "id": "R007",
+   "title": "承認待ちの注文を担当者が編集でき、申請後に数量を変更できてしまう",
+   "cls": "verified",
+   "bug": "B10",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 89008
+  },
+  {
+   "id": "R008",
+   "title": "出荷済の注文を取消できてしまう",
+   "cls": "verified",
+   "bug": "B08",
+   "kind": "blocked",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 95299
+  },
+  {
+   "id": "R009",
+   "title": "管理者の在庫数変更で負の値(-5)を登録できてしまう",
+   "cls": "verified",
+   "bug": "B02",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 12326
+  },
+  {
+   "id": "R010",
+   "title": "沖縄の顧客(C003)で送料無料基準以上の注文の送料が0円になる(離島分の送料が計上されない)",
+   "cls": "verified",
+   "bug": "B05",
+   "kind": "direct",
+   "reason": null,
+   "hits": null,
+   "runs": {
+    "b": [
+     "TRUE",
+     "TRUE"
+    ],
+    "r": [
+     "FALSE",
+     "FALSE"
+    ]
+   },
+   "ms": 13887
+  }
+ ]
+}

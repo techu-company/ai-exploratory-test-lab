@@ -1,0 +1,19 @@
+{
+ "expect": "invalid:lint",
+ "fault": null,
+ "report": {
+  "title": "F13-lint-error",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.colour",
+   "entity": "SO-0001",
+   "op": "equals",
+   "value": "red"
+  }
+ }
+}

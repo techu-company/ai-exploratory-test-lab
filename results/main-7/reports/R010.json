@@ -1,0 +1,48 @@
+{
+ "id": "R010",
+ "submitted_at": "2026-12-22T07:47:10.953Z",
+ "report": {
+  "title": "ゴールド会員の注文で小計が大きい(68,000円)と割引が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "2"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド会員(C002)には金額にかかわらず割引(5%)が適用されるべき。小計68,000円なら割引3,400円、消費税6,460円、合計71,060円(参照版の挙動)。対象では数量1(小計34,000円)では割引1,700円が付くが、数量2(68,000円)やP005(128,000円)では割引0円となり合計74,800円になる。"
+ }
+}

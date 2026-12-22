@@ -1,0 +1,56 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T08:03:24.698Z",
+ "report": {
+  "title": "自動承認で在庫が引き当てられても、商品一覧の有効在庫が減らない(在庫15・引当済1なのに有効在庫15)",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "1"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P002",
+   "op": "equals",
+   "value": "15"
+  },
+  "expected": "在庫数15、引当済1なので有効在庫は14と表示されるべき。"
+ }
+}

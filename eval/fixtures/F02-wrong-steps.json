@@ -1,0 +1,42 @@
+{
+ "expect": "not_reproduced",
+ "fault": null,
+ "report": {
+  "title": "F02-wrong-steps",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "SO-0001",
+   "op": "equals",
+   "value": "800円"
+  }
+ }
+}

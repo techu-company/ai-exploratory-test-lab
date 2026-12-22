@@ -1,0 +1,28 @@
+{
+ "title": "witness B02",
+ "steps": [
+  {
+   "action": "login",
+   "user": "kato"
+  },
+  {
+   "action": "goto",
+   "path": "/products"
+  },
+  {
+   "action": "fill",
+   "label": "P001 在庫数変更",
+   "value": "-5"
+  },
+  {
+   "action": "click",
+   "name": "P001 在庫数を更新"
+  }
+ ],
+ "observed_assertion": {
+  "target": "product.onhand",
+  "entity": "P001",
+  "op": "equals",
+  "value": "-5"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "R005",
+ "submitted_at": "2026-12-22T06:53:39.899Z",
+ "report": {
+  "title": "ゴールド会員の注文で小計が10万円を超えると割引が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C004"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "8"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド会員(C004)には金額にかかわらず割引が適用されるべき。同じ顧客・商品で数量1(小計12,800円)の場合は5%(640円)が割引されるので、数量8(小計102,400円)では5,120円の割引になるはず。"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "expect": "unresolved:reference_unreachable",
+ "fault": null,
+ "breakStep": {
+  "spec": "none",
+  "index": 6
+ },
+ "report": {
+  "title": "F19-wrong-entity-on-reference",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "21"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.total",
+   "entity": "SO-0001",
+   "op": "equals",
+   "value": "10,533円"
+  }
+ }
+}

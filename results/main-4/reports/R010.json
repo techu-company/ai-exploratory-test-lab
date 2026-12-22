@@ -1,0 +1,48 @@
+{
+ "id": "R010",
+ "submitted_at": "2026-12-22T07:13:47.608Z",
+ "report": {
+  "title": "沖縄の顧客(C003)の送料が800円ではなく2,000円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C003"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "20"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.shipping",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "2000"
+  },
+  "expected": "仕様では送料は原則800円で、地域別配送料は次期対応予定。本州の顧客(C001)で同じ注文(小計9,600円)なら800円となるため、沖縄でも800円(消費税1,040円、合計11,440円)となるべき。"
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "R004",
+ "submitted_at": "2026-12-22T07:00:00.292Z",
+ "report": {
+  "title": "商品・在庫一覧の有効在庫が引当済数を差し引いていない",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "2"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P002",
+   "op": "equals",
+   "value": "15"
+  },
+  "expected": "自動承認でP002が2個引当済(引当済=2)となっているので、有効在庫は在庫数15−引当済2=13と表示されるべき(参照版では在庫数−引当済が表示される)。対象では15のまま。"
+ }
+}

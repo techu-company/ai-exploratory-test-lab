@@ -1,0 +1,48 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T06:59:29.819Z",
+ "report": {
+  "title": "ゴールド会員の注文で小計が10万円を超えると割引が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P003"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "3"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド会員(C002)には割引が適用されるべき。小計102,000円に対し割引5,100円(5%)、消費税9,690円、合計106,590円となるのが正しい(参照版ではそのように計算される)。小計10,080円のような注文では5%割引が適用されているため、高額の注文だけ割引が漏れている。"
+ }
+}

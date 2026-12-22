@@ -1,0 +1,56 @@
+{
+ "id": "R002",
+ "submitted_at": "2026-12-22T06:39:42.094Z",
+ "report": {
+  "title": "注文承認で引当済が増えても有効在庫が減らない",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C001"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P001"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "30"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   },
+   {
+    "action": "click",
+    "name": "申請"
+   },
+   {
+    "action": "goto",
+    "path": "/products"
+   }
+  ],
+  "observed_assertion": {
+   "target": "product.available",
+   "entity": "P001",
+   "op": "equals",
+   "value": "200"
+  },
+  "expected": "申請(自動承認)後、P001は在庫数200・引当済30なので、有効在庫は200-30=170と表示されるべき。実際には有効在庫が200のまま。"
+ }
+}

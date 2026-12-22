@@ -1,0 +1,48 @@
+{
+ "id": "R009",
+ "submitted_at": "2026-12-22T07:55:36.557Z",
+ "report": {
+  "title": "ゴールド顧客の注文で小計が10万円を超えると割引(5%)が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C004"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P004"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "11"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "同じゴールド顧客C004で数量1(小計9,800円)なら割引490円(5%)が適用される。数量11(小計107,800円)でも同様に5%の5,390円が割引されるべき。金額が大きいと割引が消えるのは不自然。"
+ }
+}

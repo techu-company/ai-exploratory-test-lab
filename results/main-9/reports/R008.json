@@ -1,0 +1,48 @@
+{
+ "id": "R008",
+ "submitted_at": "2026-12-22T08:07:45.428Z",
+ "report": {
+  "title": "ゴールド会員の注文で、小計が大きい(115,200円)と割引が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "9"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド会員(C002)には金額にかかわらず割引が適用されるべき。少額注文(小計12,800円)では5%(640円)の割引が適用されているので、本注文でも115,200円×5%=5,760円の割引が適用されるはず。"
+ }
+}

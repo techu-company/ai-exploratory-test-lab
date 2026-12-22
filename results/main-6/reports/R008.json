@@ -1,0 +1,48 @@
+{
+ "id": "R008",
+ "submitted_at": "2026-12-22T07:31:16.842Z",
+ "report": {
+  "title": "ゴールド顧客でも小計が大きい(約5万円以上)と割引が0円になる",
+  "steps": [
+   {
+    "action": "login",
+    "user": "tanaka"
+   },
+   {
+    "action": "goto",
+    "path": "/orders/new"
+   },
+   {
+    "action": "select",
+    "label": "顧客",
+    "option": "C002"
+   },
+   {
+    "action": "select",
+    "label": "商品",
+    "option": "P002"
+   },
+   {
+    "action": "fill",
+    "label": "数量",
+    "value": "4"
+   },
+   {
+    "action": "click",
+    "name": "保存"
+   },
+   {
+    "action": "capture",
+    "var": "no",
+    "from": "url_order_no"
+   }
+  ],
+  "observed_assertion": {
+   "target": "order.discount",
+   "entity": "${no}",
+   "op": "equals",
+   "value": "0"
+  },
+  "expected": "ゴールド顧客には小計の5%割引が適用される(小計12,800円→640円、25,600円→1,280円では適用されている)。小計51,200円なら2,560円の割引となるべきで、金額が大きくなると割引が消えるのは不正。"
+ }
+}
