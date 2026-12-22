@@ -8,7 +8,7 @@ AIエージェント（Claude Code + Playwright MCP）に探索的テストを�
 
 各条件3回、計9回の結果と、報告をLLMを使わずに判定するプログラムを含みます。
 
-解説記事: （公開後に追記）
+解説記事: [Qiita](https://qiita.com/TechU_Engineering/items/ba092a89f9372165dd9a) / [Zenn](https://zenn.dev/techu_jp/articles/e5c0005857cedc)
 
 ## 結果（検証できた不具合の件数、12件中）
 
